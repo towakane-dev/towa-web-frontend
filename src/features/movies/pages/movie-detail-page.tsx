@@ -26,9 +26,9 @@ export async function MovieDetailPage({ id }: MovieDetailPageProps) {
     notFound();
   }
 
-  const releaseYear = movie.createdAt
-    ? new Date(movie.createdAt).getFullYear()
-    : 2024;
+  const releaseYear =
+    movie.releaseYear ??
+    (movie.createdAt ? new Date(movie.createdAt).getFullYear() : 2024);
   const price = movie.minPrice ?? 45000;
 
   return (
@@ -39,21 +39,23 @@ export async function MovieDetailPage({ id }: MovieDetailPageProps) {
         <MovieDetailSpotlight
           title={movie.title}
           posterUrl={movie.posterUrl}
-          backdropUrl={movie.backdropUrl}
+          backdropUrl={movie.backdropUrl ?? undefined}
           duration={movie.duration}
           releaseYear={releaseYear}
-          ageRating={movie.ageRating}
-          genres={movie.genres}
-          rating={movie.rating}
-          reviewCount={movie.reviewCount}
-          audienceScore={movie.audienceScore}
-          trailerUrl={movie.trailerUrl}
-          trailerDuration={movie.trailerDuration}
+          ageRating={movie.ageRating ?? undefined}
+          genres={movie.genres ?? undefined}
+          rating={movie.rating ?? undefined}
+          reviewCount={
+            movie.reviewCount != null ? String(movie.reviewCount) : undefined
+          }
+          audienceScore={movie.audienceScore ?? undefined}
+          trailerUrl={movie.trailerUrl ?? undefined}
+          trailerDuration={movie.trailerDuration ?? undefined}
         />
 
         <MovieDetailSynopsis
           description={movie.description}
-          viewerMilestone={movie.viewerMilestone}
+          viewerMilestone={movie.viewerMilestone ?? undefined}
         />
 
         <MovieDetailCast cast={movie.cast} />
