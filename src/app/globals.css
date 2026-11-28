@@ -5,12 +5,25 @@
   --color-primary: #bb0016;
   --color-primary-container: #e0292c;
   --color-primary-fixed: #ffdad6;
-  --color-secondary: #b45309;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #fffbff;
+  --color-secondary: #855300;
   --color-secondary-container: #fea619;
-  --color-surface: #f8f9fa;
-  --color-background: #f8f9fa;
-  --color-on-surface: #111827;
-  --color-on-surface-variant: #4b5563;
+  --color-secondary-fixed: #ffddb8;
+  --color-on-secondary-fixed: #2a1700;
+  --color-on-secondary-container: #684000;
+  --color-tertiary: #006947;
+  --color-tertiary-container: #00855b;
+  --color-on-tertiary-container: #f5fff6;
+  --color-surface: #f9f9ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f1f3ff;
+  --color-surface-container: #e9edff;
+  --color-surface-container-high: #e1e8fd;
+  --color-surface-container-highest: #dce2f7;
+  --color-background: #f9f9ff;
+  --color-on-surface: #141b2b;
+  --color-on-surface-variant: #5c403d;
   --color-outline: #9ca3af;
   --color-outline-variant: #e5e7eb;
   --color-error: #ba1a1a;
@@ -54,4 +67,62 @@
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-220px);
+  }
+  to {
+    transform: translateX(calc(100vw + 220px));
+  }
+}
+
+@utility animate-cloud-slow {
+  animation: cloud-drift 34s linear infinite;
+}
+
+@utility animate-cloud-slower {
+  animation: cloud-drift 48s linear infinite;
+}
+
+@keyframes pill-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@utility animate-pill-float {
+  animation: pill-float 3.8s ease-in-out infinite;
+}
+
+@keyframes film-roll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-film-roll {
+  animation: film-roll 26s linear infinite;
+}
+
+@utility ticket-cutout {
+  -webkit-mask-image:
+    radial-gradient(circle 10px at 0 calc(100% - 50px), transparent 98%, black 100%),
+    radial-gradient(circle 10px at 100% calc(100% - 50px), transparent 98%, black 100%);
+  -webkit-mask-size: 51% 100%;
+  -webkit-mask-position: left top, right top;
+  -webkit-mask-repeat: no-repeat;
+  mask-image:
+    radial-gradient(circle 10px at 0 calc(100% - 50px), transparent 98%, black 100%),
+    radial-gradient(circle 10px at 100% calc(100% - 50px), transparent 98%, black 100%);
+  mask-size: 51% 100%;
+  mask-position: left top, right top;
+  mask-repeat: no-repeat;
 }
