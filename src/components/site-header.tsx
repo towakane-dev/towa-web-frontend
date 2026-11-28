@@ -8,10 +8,11 @@ import { authClient } from "../lib/auth-client";
 import Logo from "../assets/logo.webp";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Notification02Icon,
   User02Icon,
   Logout02Icon,
+  Ticket02Icon,
 } from "@hugeicons/core-free-icons";
+import { NotificationBell } from "@/features/notifications/components/notification-bell";
 
 export function SiteHeader() {
   const router = useRouter();
@@ -22,7 +23,9 @@ export function SiteHeader() {
   if (
     pathname.startsWith("/movies/") ||
     pathname.startsWith("/sign-") ||
-    pathname.startsWith("/order/")
+    pathname.startsWith("/order") ||
+    pathname.startsWith("/orders") ||
+    pathname.startsWith("/notifications")
   ) {
     return null;
   }
@@ -41,40 +44,28 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 pt-safe bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-sm">
-      <div className="h-16 px-margin flex items-center justify-between gap-space-sm">
-        <Link href="/" className="flex items-center gap-2 min-w-0">
-          <Image src={Logo} alt="TicTap" className="h-8 w-8" />
-          <span className="font-title-md font-extrabold tracking-tight">
-            Pocket
+    <header className="sticky top-0 z-50 pt-safe bg-surface-container-lowest/95 backdrop-blur-xl border-b border-outline-variant/50 shadow-sm">
+      <div className="h-16 md:h-20 px-margin flex items-center justify-between gap-space-sm mx-auto w-full max-w-2xl lg:max-w-6xl">
+        <Link href="/" className="flex items-center gap-2.5 min-w-0">
+          <Image src={Logo} alt="towa" className="h-9 w-9 md:h-10 md:w-10 object-contain" />
+          <span className="text-headline-md md:text-headline-lg font-black tracking-tight text-on-surface lowercase">
+            towa
           </span>
         </Link>
 
-        <div className="flex items-center gap-space-xs shrink-0">
-          <button
-            aria-label="Notifikasi"
-            className="w-10 h-10 rounded-full flex items-center justify-center text-gray-600 hover:bg-gray-100 relative"
-            type="button"
-          >
-            <HugeiconsIcon
-              icon={Notification02Icon}
-              size={22}
-              strokeWidth={1.5}
-              color="currentColor"
-            />
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container ring-2 ring-white" />
-          </button>
+        <div className="flex items-center gap-space-sm shrink-0">
+          <NotificationBell isAuthenticated={Boolean(session)} />
 
           {isPending ? null : session ? (
             <div className="relative group">
               <button
                 type="button"
                 aria-label="Menu Pengguna"
-                className="w-9 h-9 rounded-full bg-primary/10 text-primary border border-primary/20 flex items-center justify-center hover:bg-primary/20 transition-colors cursor-pointer"
+                className="w-10 h-10 md:w-11 md:h-11 rounded-full bg-primary/10 text-primary border border-primary/20 flex items-center justify-center hover:bg-primary/20 transition-colors cursor-pointer"
               >
                 <HugeiconsIcon
                   icon={User02Icon}
-                  size={18}
+                  size={20}
                   strokeWidth={1.5}
                   color="currentColor"
                 />
@@ -93,6 +84,19 @@ export function SiteHeader() {
                       </p>
                     </div>
                   )}
+
+                  <Link
+                    href="/orders"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-label-md font-medium text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors"
+                  >
+                    <HugeiconsIcon
+                      icon={Ticket02Icon}
+                      size={18}
+                      strokeWidth={1.5}
+                      color="currentColor"
+                    />
+                    <span>Pesanan Saya</span>
+                  </Link>
 
                   <Link
                     href="/profile"
@@ -127,9 +131,9 @@ export function SiteHeader() {
           ) : (
             <Link
               href="/sign-in"
-              className="px-3 py-1.5 rounded-full bg-primary-container text-white font-label-md text-label-md font-bold"
+              className="px-5 py-2 md:px-6 md:py-2.5 rounded-full bg-primary text-on-primary text-sm font-bold transition-colors hover:bg-primary-container"
             >
-              Masuk
+              Sign In
             </Link>
           )}
         </div>
