@@ -24,3 +24,20 @@ export function formatShowtime(date: Date | string): string {
     minute: "2-digit",
   }).format(new Date(date));
 }
+
+export function formatOrderShowtime(date: Date | string) {
+  const showtime = new Date(date);
+  return {
+    date: new Intl.DateTimeFormat("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    }).format(showtime),
+    time: new Intl.DateTimeFormat("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Jakarta",
+    }).format(showtime),
+  };
+}
