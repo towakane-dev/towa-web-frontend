@@ -14,7 +14,7 @@ export function AuthGreeting({
         <div className="absolute inset-0 rounded-full bg-red-200/70 blur-md" />
         <Image
           src={Logo}
-          alt="Pocket"
+          alt="towa"
           className="relative h-25 w-25 object-contain"
         />
       </div>
