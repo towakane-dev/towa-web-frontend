@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 import { MailIcon, User02Icon, LockIcon } from "@hugeicons/core-free-icons";
 import { authClient } from "@/lib/auth-client";
 import { useGoogleSignIn } from "../hooks/use-google-sign-in";
-import { AuthHeader } from "../components/auth-header";
-import { AuthGreeting } from "../components/auth-greeting";
+import { AuthSplitLayout } from "../components/auth-split-layout";
 import { AuthErrorBanner } from "../components/auth-error-banner";
 import { AuthInput } from "../components/auth-input";
 import { AuthDivider } from "../components/auth-divider";
@@ -49,68 +48,63 @@ export function SignUpPage() {
   }
 
   return (
-    <main className="flex-1 flex flex-col bg-surface">
-      <AuthHeader />
+    <AuthSplitLayout
+      ariaLabel="Formulir Daftar towa"
+      title="Buat Akun Barumu"
+      subtitle="Daftar untuk mulai pesan tiket bioskop dan pilih kursi favoritmu."
+    >
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <AuthErrorBanner message={error ?? googleError} />
 
-      <div className="flex flex-col w-full px-gutter pb-space-xl">
-        <AuthGreeting
-          title="Buat Akun Barumu"
-          subtitle="Daftar untuk mulai pesan tiket dan kejar promo terbaru."
+        <AuthInput
+          id="name"
+          label="Nama Lengkap"
+          icon={User02Icon}
+          type="text"
+          autoComplete="name"
+          placeholder="Nama lengkapmu"
+          value={name}
+          onChange={setName}
+        />
+        <AuthInput
+          id="email"
+          label="Email"
+          icon={MailIcon}
+          type="email"
+          autoComplete="email"
+          placeholder="Masukkan email kamu"
+          value={email}
+          onChange={setEmail}
+        />
+        <AuthInput
+          id="password"
+          label="Kata Sandi"
+          icon={LockIcon}
+          type="password"
+          minLength={8}
+          autoComplete="new-password"
+          placeholder="Minimal 8 karakter"
+          value={password}
+          onChange={setPassword}
         />
 
-        <div className="w-full bg-white rounded-xl p-space-lg shadow-sm border border-gray-100">
-          <form onSubmit={handleSubmit} className="space-y-space-md">
-            <AuthErrorBanner message={error ?? googleError} />
+        <AuthSubmitButton text="Daftar Sekarang" loading={loading} />
+      </form>
 
-            <AuthInput
-              id="name"
-              label="Nama Lengkap"
-              icon={User02Icon}
-              type="text"
-              autoComplete="name"
-              placeholder="Nama lengkapmu"
-              value={name}
-              onChange={setName}
-            />
-            <AuthInput
-              id="email"
-              label="Email"
-              icon={MailIcon}
-              type="email"
-              autoComplete="email"
-              placeholder="contoh@email.com"
-              value={email}
-              onChange={setEmail}
-            />
-            <AuthInput
-              id="password"
-              label="Kata Sandi"
-              icon={LockIcon}
-              type="password"
-              minLength={8}
-              autoComplete="new-password"
-              placeholder="Minimal 8 karakter"
-              value={password}
-              onChange={setPassword}
-            />
+      <AuthFooterLink
+        question="Sudah punya akun?"
+        linkLabel="Masuk Sekarang"
+        href="/sign-in"
+      />
 
-            <AuthSubmitButton text="Daftar Sekarang" loading={loading} />
-          </form>
+      <AuthDivider label="atau dengan" />
 
-          <AuthDivider label="atau" />
-          <GoogleButton
-            text="Daftar dengan Google"
-            loading={googleLoading}
-            onClick={() => signInWithGoogle("/")}
-          />
-          <AuthFooterLink
-            question="Sudah punya akun?"
-            linkLabel="Masuk Sekarang"
-            href="/sign-in"
-          />
-        </div>
-      </div>
-    </main>
+      <GoogleButton
+        text="Daftar dengan Google"
+        loading={googleLoading}
+        onClick={() => signInWithGoogle("/")}
+      />
+    </AuthSplitLayout>
   );
 }
 
