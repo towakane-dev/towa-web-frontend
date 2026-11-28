@@ -3,7 +3,7 @@ import { SearchIcon } from "@hugeicons/core-free-icons";
 
 export function SearchFilterBar() {
   return (
-    <section className="px-margin pt-4 pb-2">
+    <section className="px-margin pt-4 pb-2 mx-auto w-full max-w-2xl lg:max-w-6xl">
       <div className="relative flex items-center">
         <HugeiconsIcon
           icon={SearchIcon}
