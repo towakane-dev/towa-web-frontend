@@ -10,7 +10,7 @@ export function AuthFooterLink({
   href: string;
 }) {
   return (
-    <p className="mt-space-lg text-center text-body-md text-gray-500">
+    <p className="mt-space-md text-center text-xs text-on-surface-variant">
       {question}{" "}
       <Link href={href} className="text-primary font-bold hover:underline">
         {linkLabel}
