@@ -16,9 +16,9 @@ export function GoogleButton({
       type="button"
       onClick={onClick}
       disabled={loading}
-      className="w-full flex items-center justify-center gap-2.5 py-3 px-3 bg-gray-50 hover:bg-gray-100 active:scale-[0.98] rounded-xl border border-gray-200 text-gray-900 transition-all cursor-pointer disabled:opacity-60"
+      className="w-full flex items-center justify-center gap-2.5 py-2.5 px-3 bg-gray-50 hover:bg-gray-100 active:scale-[0.98] rounded-xl border border-outline-variant text-on-surface transition-all cursor-pointer disabled:opacity-60"
     >
-      <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+      <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
         <path
           fill="#4285F4"
           d="M23.745 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
@@ -36,7 +36,7 @@ export function GoogleButton({
           d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"
         />
       </svg>
-      <span className="font-label-lg text-label-lg font-semibold">
+      <span className="text-sm font-semibold">
         {loading ? "Mengalihkan..." : text}
       </span>
     </button>
