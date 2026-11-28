@@ -10,7 +10,7 @@ export default function NotFound() {
       <div className="flex w-full justify-center">
         <Image
           src={LogoNotFound}
-          alt="TicTap Maskot"
+          alt="Maskot towa"
           width={160}
           height={160}
           className="h-40 w-40 object-contain"
