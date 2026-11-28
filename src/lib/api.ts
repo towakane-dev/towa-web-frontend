@@ -10,7 +10,10 @@ export class ApiError extends Error {
   }
 }
 
-export async function api<T>(path: string, init?: { method?: string; body?: unknown }) {
+export async function api<T>(
+  path: string,
+  init?: { method?: string; body?: unknown; headers?: Record<string, string> },
+) {
   try {
     const res = await axiosInstance.request<{
       message: string;
@@ -19,6 +22,7 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
       url: path,
       method: init?.method ?? "GET",
       data: init?.body,
+      headers: init?.headers,
     });
     return res.data.data;
   } catch (error) {
