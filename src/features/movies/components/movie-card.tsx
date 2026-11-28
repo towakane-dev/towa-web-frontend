@@ -1,37 +1,32 @@
 import Link from "next/link";
-import type { Movie } from "../types";
 import Image from "next/image";
-import { formatDuration } from "@/lib/format";
+import type { Movie } from "../types";
 
-export function MovieCard({ movie }: { movie: Movie }) {
+interface MovieCardProps {
+  movie: Movie;
+}
+
+export function MovieCard({ movie }: MovieCardProps) {
   return (
     <Link
       href={`/movies/${movie.id}`}
-      className="w-40 shrink-0 bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-sm flex flex-col group"
+      className="w-40 sm:w-44 md:w-[calc((100%-1.75rem)/3)] lg:w-[calc((100%-3.75rem)/4)] shrink-0 snap-start flex flex-col group transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-2xl"
     >
-      <div className="relative w-full h-56 bg-gray-100 overflow-hidden">
+      <div className="relative w-full aspect-[2/3] rounded-2xl bg-surface-container overflow-hidden shadow-sm transition-shadow duration-200 group-hover:shadow-md">
         <Image
           src={movie.posterUrl}
           alt={movie.title}
-          sizes="160px"
-          width={160}
-          height={224}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          fill
+          sizes="(max-width: 768px) 176px, (max-width: 1024px) 220px, 280px"
+          className="object-cover group-hover:scale-105 transition-transform duration-300"
         />
-        <div className="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/60 text-white text-[10px] font-medium">
-          {formatDuration(movie.duration)}
-        </div>
       </div>
-      <div className="p-3 flex flex-col flex-1 justify-between gap-2.5">
-        <h3 className="text-[15px] text-gray-900 font-bold leading-snug truncate">
-          {movie.title}
-        </h3>
-        <div className="w-full py-2 bg-primary-container text-white font-label-md text-label-md font-bold rounded-xl text-center">
-          Beli Tiket
-        </div>
-      </div>
+
+      <h3 className="mt-3 px-0.5 text-title-md md:text-headline-md text-on-surface font-bold uppercase leading-snug truncate transition-colors duration-200 group-hover:text-primary">
+        {movie.title}
+      </h3>
     </Link>
   );
 }
 
-export default MovieCard
+export default MovieCard;
