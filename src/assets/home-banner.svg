@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 680" fill="none" preserveAspectRatio="xMidYMid slice">
+  <rect width="1920" height="680" fill="#D51920" />
+
+  <!-- Sun in the open sky between headline and cinema -->
+  <circle cx="940" cy="135" r="92" fill="#E84E37" fill-opacity="0.55" />
+  <circle cx="940" cy="135" r="68" fill="#FFD94A" />
+
+  <!-- City skyline silhouettes on the right -->
+  <g fill="#A81118" fill-opacity="0.72">
+    <rect x="1340" y="340" width="106" height="260" rx="2" />
+    <rect x="1450" y="272" width="96" height="328" rx="2" />
+    <rect x="1550" y="366" width="112" height="234" rx="2" />
+    <rect x="1672" y="318" width="104" height="282" rx="2" />
+    <rect x="1782" y="378" width="138" height="222" rx="2" />
+  </g>
+
+  <!-- Clean flat cinema building -->
+  <g opacity="0.9">
+    <rect x="932" y="348" width="336" height="240" fill="#7D0C10" />
+    <rect x="914" y="328" width="372" height="24" rx="8" fill="#68090C" />
+
+    <rect x="960" y="382" width="280" height="78" rx="12" fill="#FFD94A" fill-opacity="0.92" />
+
+    <g fill="#FFF9E6">
+      <circle cx="980" cy="393" r="4.5" />
+      <circle cx="1020" cy="393" r="4.5" />
+      <circle cx="1060" cy="393" r="4.5" />
+      <circle cx="1100" cy="393" r="4.5" />
+      <circle cx="1140" cy="393" r="4.5" />
+      <circle cx="1180" cy="393" r="4.5" />
+      <circle cx="1220" cy="393" r="4.5" />
+    </g>
+
+    <text
+      x="1100"
+      y="436"
+      text-anchor="middle"
+      fill="#1A1A1A"
+      font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      font-size="31"
+      font-weight="800"
+      letter-spacing="1.5"
+    >
+      NOW SHOWING
+    </text>
+
+    <rect x="966" y="492" width="62" height="40" rx="6" fill="#A61117" />
+    <rect x="1172" y="492" width="62" height="40" rx="6" fill="#A61117" />
+    <rect x="1062" y="490" width="76" height="86" rx="8" fill="#FFD94A" fill-opacity="0.9" />
+  </g>
+
+  <!-- Back dark-crimson hill -->
+  <path d="M0 638 C420 536 960 536 1460 618 L1920 680 L0 680 Z" fill="#900D12" />
+
+  <!-- Front right crimson hill -->
+  <path d="M1040 680 C1160 515 1480 462 1920 528 L1920 680 Z" fill="#AD1218" />
+</svg>
