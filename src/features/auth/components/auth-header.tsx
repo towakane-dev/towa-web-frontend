@@ -20,7 +20,7 @@ export function AuthHeader() {
       >
         <HugeiconsIcon icon={ArrowLeft01Icon} size={24} />
       </button>
-      <Link href="/" className="flex items-center gap-1.5">
+      <Link href="/" className="hidden md:flex items-center gap-1.5">
         <Image src={Logo} alt="towa" className="h-8 w-8" />
         <span className="font-headline-sm text-headline-sm text-primary tracking-tight lowercase">
           towa
