@@ -4,7 +4,11 @@ import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 
-export function OrderHeader() {
+interface OrderHeaderProps {
+  title?: string;
+}
+
+export function OrderHeader({ title = "Ringkasan Pesanan" }: OrderHeaderProps) {
   const router = useRouter();
 
   return (
@@ -19,7 +23,7 @@ export function OrderHeader() {
           <HugeiconsIcon icon={ArrowLeft01Icon} size={24} strokeWidth={2} />
         </button>
         <h1 className="font-headline-sm text-headline-sm font-bold text-on-surface truncate">
-          Order Summary
+          {title}
         </h1>
       </div>
     </header>
