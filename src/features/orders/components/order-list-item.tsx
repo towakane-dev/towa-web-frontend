@@ -39,7 +39,11 @@ export function OrderListItem({ order }: OrderListItemProps) {
 
   return (
     <Link
-      href={`/orders/${order.id}`}
+      href={
+        order.status === "PAID"
+          ? `/orders/${order.id}`
+          : `/orders/${order.id}/checkout`
+      }
       className="block rounded-2xl drop-shadow-[0_2px_10px_rgba(20,27,43,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:drop-shadow-[0_6px_16px_rgba(20,27,43,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       <article className="overflow-hidden rounded-2xl bg-surface-container-lowest ticket-cutout">
