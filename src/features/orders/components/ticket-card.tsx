@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  ArmchairIcon,
   Calendar03Icon,
+  Location01Icon,
   Ticket02Icon,
 } from "@hugeicons/core-free-icons";
 import { formatOrderShowtime } from "@/lib/format";
@@ -20,126 +19,88 @@ export function TicketCard({ order }: TicketCardProps) {
     .map(({ seat }) => `${seat.row}${seat.number}`)
     .join(", ");
 
-  // Barcode dekoratif diturunkan deterministik dari id order (bukan angka acak)
-  const barcodeBars = useMemo(() => {
-    const widths = order.id
-      .replace(/-/g, "")
-      .slice(0, 24)
-      .split("")
-      .map((ch) => (ch.charCodeAt(0) % 5) + 2);
-    const bars = widths.map((width, index) => ({
-      width,
-      x: widths.slice(0, index).reduce((sum, w) => sum + w + 3, 0),
-    }));
-    const total = widths.reduce((sum, w) => sum + w + 3, 0);
-    return { bars, total };
-  }, [order.id]);
-
-  const ticketCode =
-    order.id.replace(/-/g, "").slice(0, 12).toUpperCase().match(/.{1,4}/g)?.join(" ") ??
-    order.id;
-
+  const ticketCode = order.id.replace(/-/g, "").slice(0, 8).toUpperCase();
   const { date, time } = formatOrderShowtime(order.showtime.startTime);
 
   return (
-    <div className="relative flex w-full flex-col">
-      {/* Stub atas: film + kursi */}
-      <div className="w-full rounded-t-2xl bg-surface-container-lowest p-4 shadow-sm">
-        <div className="flex gap-4">
-          <div className="relative h-36 w-24 shrink-0 overflow-hidden rounded-lg shadow-sm">
+    <section className="rounded-2xl drop-shadow-[0_2px_10px_rgba(20,27,43,0.08)]">
+      <article className="overflow-hidden rounded-2xl bg-surface-container-lowest ticket-cutout">
+        <div className="flex items-center justify-between gap-2 bg-primary px-4 py-2 text-on-primary">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <HugeiconsIcon icon={Ticket02Icon} size={14} strokeWidth={2} />
+            <span className="truncate text-[10px] font-extrabold tracking-[0.18em] uppercase">
+              TOWA · {order.showtime.theater.type}
+            </span>
+          </div>
+          <span className="shrink-0 rounded-full border border-on-primary/30 bg-on-primary/20 px-2 py-0.5 text-[10px] font-bold text-on-primary">
+            Lunas · {order.seats.length} Tiket
+          </span>
+        </div>
+
+        <div className="flex gap-3.5 p-4 pb-3.5">
+          <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-container shadow-xs">
             <Image
               src={order.showtime.movie.posterUrl}
               alt={order.showtime.movie.title}
               fill
-              sizes="96px"
+              sizes="64px"
               className="object-cover"
             />
-            <div className="absolute left-1 top-1 rounded bg-secondary-container px-1.5 py-0.5 font-label-sm text-label-sm text-on-secondary-container shadow-sm">
-              {order.showtime.theater.type}
-            </div>
           </div>
-          <div className="flex min-w-0 flex-1 flex-col justify-between">
+
+          <div className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
             <div>
-              <h2 className="truncate font-headline-sm text-headline-sm text-on-surface">
+              <h2 className="truncate font-title-md text-title-md font-extrabold uppercase tracking-tight text-on-surface">
                 {order.showtime.movie.title}
               </h2>
-              <p className="mt-0.5 truncate font-body-md text-body-md text-on-surface-variant">
-                {order.showtime.theater.cinema.name}
-              </p>
-              <p className="mt-0.5 font-body-sm text-body-sm text-on-surface-variant">
-                {order.showtime.theater.name}
+              <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-on-surface-variant">
+                <HugeiconsIcon
+                  icon={Location01Icon}
+                  size={13}
+                  className="shrink-0 text-primary"
+                />
+                <span className="truncate">
+                  {order.showtime.theater.cinema.name} ·{" "}
+                  {order.showtime.theater.name}
+                </span>
               </p>
             </div>
-            <span className="mt-2 flex items-center gap-1 font-label-md text-label-md text-on-surface">
+
+            <p className="flex items-center gap-1.5 truncate text-xs font-semibold text-on-surface">
               <HugeiconsIcon
                 icon={Calendar03Icon}
-                size={16}
-                className="text-secondary"
+                size={13}
+                className="shrink-0 text-primary"
               />
-              {date}, {time} WIB
+              <span className="truncate">
+                {date}, {time} WIB
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div className="px-4">
+          <div
+            aria-hidden="true"
+            className="w-full border-t-2 border-dashed border-outline-variant"
+          />
+        </div>
+
+        <div className="flex h-[50px] items-center justify-between gap-3 px-4">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="text-[10px] font-bold tracking-wider uppercase text-outline">
+              Kursi
+            </span>
+            <span className="truncate rounded-md bg-surface-container-low px-2 py-0.5 text-xs font-extrabold text-on-surface">
+              {seatLabels}
             </span>
           </div>
-        </div>
 
-        <div className="mt-4 flex items-center justify-between rounded-xl bg-surface-container-low p-3">
-          <div className="flex items-center gap-2">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-container text-on-primary-container">
-              <HugeiconsIcon icon={ArmchairIcon} size={20} />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
-                Kursi Pilihan
-              </span>
-              <span className="font-headline-sm text-headline-sm font-bold text-on-surface">
-                {seatLabels}
-              </span>
-            </div>
-          </div>
-          <span className="rounded-full bg-surface-container-lowest px-2.5 py-1 font-label-md text-label-md text-primary shadow-sm">
-            {order.seats.length} Tiket
+          <span className="shrink-0 font-mono text-xs font-extrabold tracking-wider text-primary">
+            #{ticketCode}
           </span>
         </div>
-      </div>
-
-      {/* Perforasi + lubang sisi */}
-      <div className="relative flex h-6 w-full items-center justify-between overflow-hidden bg-surface-container-lowest">
-        <div className="-ml-3 h-6 w-6 rounded-full bg-surface" />
-        <div className="mx-2 flex-1 border-b-2 border-dashed border-outline-variant/60" />
-        <div className="-mr-3 h-6 w-6 rounded-full bg-surface" />
-      </div>
-
-      {/* Stub bawah: gate pass */}
-      <div className="flex w-full flex-col items-center rounded-b-2xl bg-surface-container-lowest p-4 text-center shadow-sm">
-        <div className="mb-2 flex items-center gap-1.5 text-primary">
-          <HugeiconsIcon icon={Ticket02Icon} size={18} />
-          <span className="font-label-sm text-label-sm font-bold uppercase tracking-widest">
-            Pintu Masuk Bioskop (Gate Pass)
-          </span>
-        </div>
-        <div className="flex w-full max-w-[280px] flex-col items-center rounded-lg px-4 py-2">
-          <svg
-            className="h-16 w-full text-on-surface"
-            viewBox={`0 0 ${barcodeBars.total} 64`}
-            fill="currentColor"
-            preserveAspectRatio="none"
-            role="img"
-            aria-label={`Barcode tiket ${ticketCode}`}
-          >
-            {barcodeBars.bars.map((bar, index) => (
-              <rect key={index} x={bar.x} y={0} width={bar.width} height={64} />
-            ))}
-          </svg>
-          <span className="mt-2 font-label-md text-label-md font-mono tracking-[0.25em] text-on-surface-variant">
-            {ticketCode}
-          </span>
-        </div>
-        <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-surface-container-high px-3 py-1">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-tertiary" />
-          <span className="font-label-sm text-label-sm text-on-surface">
-            Siap Dipindai di Pintu Masuk
-          </span>
-        </div>
-      </div>
-    </div>
+      </article>
+    </section>
   );
 }
