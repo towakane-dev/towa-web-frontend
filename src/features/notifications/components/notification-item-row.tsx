@@ -69,7 +69,11 @@ export function NotificationItemRow({
   onSelect,
 }: NotificationItemRowProps) {
   const badge = getBadgeStyle(item.type);
-  const href = item.orderId ? `/order/${item.orderId}` : "/orders";
+  const href = item.orderId
+    ? item.type === "PAYMENT_SUCCESS"
+      ? `/orders/${item.orderId}`
+      : `/orders/${item.orderId}/checkout`
+    : "/orders";
 
   return (
     <Link
