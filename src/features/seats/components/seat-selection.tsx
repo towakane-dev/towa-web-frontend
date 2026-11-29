@@ -52,7 +52,7 @@ export function SeatSelection({ seatMap, price }: SeatSelectionProps) {
         throw new Error("Order berhasil dibuat tetapi ID order tidak tersedia.");
       }
 
-      const orderPath = `/order/${encodeURIComponent(order.id)}`;
+      const orderPath = `/orders/${encodeURIComponent(order.id)}/checkout`;
       router.replace(orderPath);
       router.refresh();
     } catch (cause) {
